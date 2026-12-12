@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Road Trip to Busiika – Add Your Photo</title>
+<meta name="claude:search" content="Photo frame maker for the Road Trip to Busiika event on 26th December, presented by Spencer Kartel. Upload a picture, drag and zoom it into the red template, then save the finished image to share.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff5f3;--card:#fff;--ink:#2a0a0a;--red:#d00000;--mut:#7a4a4a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150404;--card:#240808;--ink:#ffeceb;--red:#ff3b30;--mut:#c89a98}}
+:root[data-theme="dark"]{--bg:#150404;--card:#240808;--ink:#ffeceb;--red:#ff3b30;--mut:#c89a98}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0 4px;color:var(--red)}p{color:var(--mut);margin:0 0 14px;font-size:.95rem}
+.card{background:var(--card);border-radius:16px;padding:12px;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+canvas{width:100%;height:auto;display:block;border-radius:10px;touch-action:none;cursor:grab}
+.row{display:flex;gap:10px;align-items:center;margin-top:12px}
+button,label.btn{flex:1;background:var(--red);color:#fff;border:0;border-radius:12px;padding:14px;font-size:1rem;font-weight:700;text-align:center;cursor:pointer}
+button:disabled{opacity:.45}
+input[type=range]{flex:1;accent-color:var(--red)}input[type=file]{display:none}
+.tag{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:6px 0 0}.info{background:var(--card);border-radius:16px;padding:14px 16px;margin:0 0 14px;border-left:6px solid var(--red)}.info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.info dt{font-weight:700;color:var(--red)}.info dd{margin:0}.more{margin-top:14px}.more h2{font-size:1.05rem;color:var(--red);margin:0 0 6px}.more ol{margin:0 0 12px;padding-left:20px;color:var(--mut)}.more li{margin-bottom:4px}.cap{background:var(--bg);border-radius:10px;padding:10px;color:var(--ink);font-size:.92rem;user-select:all}.zl{font-weight:700}#out{display:none;margin-top:14px;text-align:center}#out img{width:100%;border-radius:10px}#out small{color:var(--mut);display:block;margin:8px 0}
+</style></head><body><main>
+<p class="tag">Spencer Kartel presents</p>
+<h1>Road Trip to Busiika</h1>
+<div class="info"><dl><dt>Event</dt><dd>Road Trip to Busiika</dd><dt>Date</dt><dd>26th December</dd><dt>Presented by</dt><dd>Spencer Kartel</dd><dt>The plan</dt><dd>Vibing on the road as we head to watch the car racing.</dd></dl></div>
+<p>Add your photo to the frame below to show you will be there, then save it and share it with your friends.</p>
+<div class="card"><canvas id="c" width="1280" height="1280"></canvas>
+<div class="row"><label class="btn" for="f">Choose photo</label><input id="f" type="file" accept="image/*"></div>
+<div class="row"><label class="zl" for="z">Zoom</label><input id="z" type="range" min="1" max="3" step="0.01" value="1" disabled></div>
+<div class="row"><button id="g" disabled>Create my image</button></div>
+<div id="out"><img id="r" alt="Your finished frame"><small>Press and hold the image (or right-click) to save it, then share!</small>
+<a id="d" download="road-trip-busiika.png" style="color:var(--red);font-weight:700">Download PNG</a></div></div>
+<section class="card more"><h2>How to use this frame</h2><ol><li>Tap Choose photo and pick a clear picture of yourself.</li><li>Drag the picture to place your face in the middle of the frame.</li><li>Use the Zoom slider to make it bigger or smaller.</li><li>Tap Create my image, then save it and post it on your status or timeline.</li></ol><h2>Caption you can copy</h2><div class="cap">I will be there! Road Trip to Busiika, 26th December, presented by Spencer Kartel. Vibing on the road as we head to watch the car racing.</div></section>
+</main><script>
+const R={x:285,y:122,w:890,h:844},c=document.getElementById('c'),x=c.getContext('2d'),z=document.getElementById('z'),g=document.getElementById('g');
+let photo=null,zoom=1,ox=0,oy=0;const t=new Image();t.onload=draw;t.src='template.png';
+function base(){return Math.max(R.w/photo.width,R.h/photo.height)*zoom}
+function clamp(){const s=base(),mx=Math.max(0,(photo.width*s-R.w)/2),my=Math.max(0,(photo.height*s-R.h)/2);ox=Math.min(mx,Math.max(-mx,ox));oy=Math.min(my,Math.max(-my,oy))}
+function draw(){x.clearRect(0,0,1280,1280);
+if(photo){clamp();const s=base(),w=photo.width*s,h=photo.height*s;x.save();x.beginPath();x.rect(R.x,R.y,R.w,R.h);x.clip();
+x.drawImage(photo,R.x+(R.w-w)/2+ox,R.y+(R.h-h)/2+oy,w,h);x.restore()}
+else{x.fillStyle='#e8e8e8';x.fillRect(R.x,R.y,R.w,R.h);x.fillStyle='#888';x.font='bold 44px sans-serif';x.textAlign='center';x.fillText('Your photo here',R.x+R.w/2,R.y+R.h/2)}
+x.drawImage(t,0,0)}
+document.getElementById('f').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();
+i.onload=()=>{photo=i;zoom=1;ox=oy=0;z.value=1;z.disabled=false;g.disabled=false;draw()};i.src=URL.createObjectURL(f)};
+z.oninput=()=>{zoom=+z.value;draw()};
+let drag=null;c.onpointerdown=e=>{if(!photo)return;drag={x:e.clientX,y:e.clientY};c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(!drag)return;const k=1280/c.getBoundingClientRect().width;ox+=(e.clientX-drag.x)*k;oy+=(e.clientY-drag.y)*k;drag={x:e.clientX,y:e.clientY};draw()};
+c.onpointerup=c.onpointercancel=()=>drag=null;
+g.onclick=()=>{const u=c.toDataURL('image/png');document.getElementById('r').src=u;document.getElementById('d').href=u;
+const o=document.getElementById('out');o.style.display='block';o.scrollIntoView({behavior:'smooth'})};
+</script></body></html>
